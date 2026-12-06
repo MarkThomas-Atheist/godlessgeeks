@@ -1,0 +1,65 @@
+/* Shared by every page. Light modernisation for the original early-2000s
+   table layouts: on a computer each page keeps its own look; on a phone the
+   multi-column layout tables stack into one readable column. */
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+pre { white-space: pre-wrap; }
+
+@media (max-width: 760px) {
+  body { margin: 8px; overflow-wrap: break-word; }
+  img, video, iframe, embed, object { max-width: 100%; }
+  img { height: auto; }
+
+  /* Layout tables become a single column: any table without a visible
+     border, and any table whose cells hold block content (headings, lists,
+     paragraphs, nested tables) even if it has a border. */
+  table:not([border]), table[border="0"],
+  table:has(> tbody > tr > td > :is(table, ul, ol, p, h1, h2, h3, h4, div, center, blockquote)) {
+    display: block;
+    width: auto !important;
+    float: none !important; /* align="left|right" would size it to its content */
+  }
+  :is(table:not([border]), table[border="0"],
+      table:has(> tbody > tr > td > :is(table, ul, ol, p, h1, h2, h3, h4, div, center, blockquote)))
+    > tbody,
+  :is(table:not([border]), table[border="0"],
+      table:has(> tbody > tr > td > :is(table, ul, ol, p, h1, h2, h3, h4, div, center, blockquote)))
+    > tbody > tr,
+  :is(table:not([border]), table[border="0"],
+      table:has(> tbody > tr > td > :is(table, ul, ol, p, h1, h2, h3, h4, div, center, blockquote)))
+    > tbody > tr > :is(td, th) {
+    display: block;
+    width: auto !important;
+    height: auto !important;
+    box-sizing: border-box;
+  }
+  td[nowrap], th[nowrap] { white-space: normal; }
+
+  /* Containers given a fixed pixel width in the page code shrink to the screen. */
+  div[style*="width"], table[style*="width"], td[style*="width"],
+  p[style*="width"], span[style*="width"], center[style*="width"], [id][style*="width"] {
+    width: auto !important;
+    max-width: 100% !important;
+    float: none !important;
+    box-sizing: border-box;
+  }
+  div[style*="padding-left"] { padding-left: 0 !important; }
+  textarea, input, select { max-width: 100%; box-sizing: border-box; }
+
+  /* Microsoft Word newsletter layouts: stack like the other layout tables. */
+  table.MsoNormalTable, table.MsoNormalTable > tbody,
+  table.MsoNormalTable > tbody > tr, table.MsoNormalTable > tbody > tr > td {
+    display: block;
+    width: auto !important;
+    float: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  /* Real data tables keep their columns and scroll sideways instead. */
+  table[border]:not([border="0"]):not(:has(> tbody > tr > td > :is(table, ul, ol, p, h1, h2, h3, h4, div, center, blockquote))) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
